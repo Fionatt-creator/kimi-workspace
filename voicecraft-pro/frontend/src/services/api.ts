@@ -39,16 +39,16 @@ export async function transcribeAudio(request: ASRTranscribeRequest): Promise<AS
   });
 }
 
-// ==================== ElevenLabs 代理 ====================
+// ==================== Fish Speech 代理 ====================
 export async function listVoices(): Promise<VoiceInfo[]> {
-  const res = await fetchJSON<{ voices: any[] }>(`${API_BASE}/proxy/elevenlabs/voices`);
+  const res = await fetchJSON<{ voices: any[] }>(`${API_BASE}/proxy/fishspeech/voices`);
   return (res.voices || []).map((v: any) => ({
     voice_id: v.voice_id,
     name: v.name,
-    provider: 'elevenlabs',
-    language: v.labels?.language || 'zh',
-    gender: v.labels?.gender || 'neutral',
-    accent: v.labels?.accent,
+    provider: 'fishspeech',
+    language: v.language || 'zh',
+    gender: v.gender || 'neutral',
+    accent: v.accent,
     category: v.category,
     preview_url: v.preview_url,
     labels: v.labels,
@@ -56,11 +56,11 @@ export async function listVoices(): Promise<VoiceInfo[]> {
 }
 
 export async function getVoiceDetails(voiceId: string): Promise<any> {
-  return fetchJSON<any>(`${API_BASE}/proxy/elevenlabs/voices/${voiceId}`);
+  return fetchJSON<any>(`${API_BASE}/proxy/fishspeech/voices/${voiceId}`);
 }
 
 export async function getSubscriptionInfo(): Promise<any> {
-  return fetchJSON<any>(`${API_BASE}/proxy/elevenlabs/user/subscription`);
+  return fetchJSON<any>(`${API_BASE}/proxy/fishspeech/health`);
 }
 
 // ==================== 音频文件 ====================

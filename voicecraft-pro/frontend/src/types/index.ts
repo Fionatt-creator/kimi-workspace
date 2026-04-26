@@ -9,12 +9,14 @@ export interface VoiceSettings {
   style: number;
 }
 
+export type VoiceProvider = 'fishspeech';
+
 export interface Character {
   id: string;
   name: string;
   color: string;
   voiceId: string;
-  voiceProvider: 'elevenlabs';
+  voiceProvider: VoiceProvider;
   voiceSettings: VoiceSettings;
   accent?: string;
   emotion?: string;
@@ -110,8 +112,8 @@ export interface Project {
   subtitleStyle: SubtitleStyle;
   globalSettings: {
     defaultPause: number;
-    ttsProvider: 'elevenlabs';
-    elevenlabsModel: 'eleven_multilingual_v2' | 'eleven_turbo_v2';
+    ttsProvider: VoiceProvider;
+    ttsModel: string;
   };
   bgmFile?: {
     blobId: string;
@@ -126,7 +128,7 @@ export interface TTSGenerateRequest {
   voice_id: string;
   model_id: string;
   voice_settings: VoiceSettings;
-  provider: 'elevenlabs';
+  provider: VoiceProvider;
 }
 
 export interface TTSGenerateResponse {

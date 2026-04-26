@@ -10,9 +10,9 @@ class VoiceSettings(BaseModel):
 class TTSGenerateRequest(BaseModel):
     text: str
     voice_id: str
-    model_id: str = "eleven_multilingual_v2"
+    model_id: str = "fish-speech-1.5"
     voice_settings: VoiceSettings = VoiceSettings()
-    provider: str = "elevenlabs"
+    provider: str = "fishspeech"
 
 class TTSGenerateResponse(BaseModel):
     success: bool

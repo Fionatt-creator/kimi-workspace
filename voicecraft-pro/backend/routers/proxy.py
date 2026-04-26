@@ -1,23 +1,20 @@
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse, Response
 import httpx
-from config import ELEVENLABS_API_KEY, ELEVENLABS_BASE_URL
+from config import FISH_SPEECH_URL
+from services.fish_speech_client import list_voices
 
 router = APIRouter()
 
-def get_headers():
-    return {
-        "xi-api-key": ELEVENLABS_API_KEY,
-        "Content-Type": "application/json",
-    }
 
-async def proxy_request(method: str, path: str, body: dict = None, query=None):
-    if not ELEVENLABS_API_KEY:
-        raise HTTPException(status_code=500, detail="ElevenLabs API Key 未配置")
+async def proxy_fish_request(method: str, path: str, body: dict = None, query=None):
+    """透传请求到 Fish Speech 服务"""
+    if not FISH_SPEECH_URL:
+        raise HTTPException(status_code=500, detail="Fish Speech 服务未配置")
 
-    url = f"{ELEVENLABS_BASE_URL}/{path}"
+    url = f"{FISH_SPEECH_URL}/{path}"
     async with httpx.AsyncClient() as client:
-        kwargs = {"headers": get_headers()}
+        kwargs = {}
         if body:
             kwargs["json"] = body
         if query:
@@ -30,20 +27,37 @@ async def proxy_request(method: str, path: str, body: dict = None, query=None):
             headers={"content-type": resp.headers.get("content-type", "application/json")},
         )
 
+
 @router.get("/voices")
-async def list_voices():
-    return await proxy_request("GET", "voices")
+async def list_voices_endpoint():
+    """返回 Fish Speech 可用的音色列表"""
+    voices = await list_voices()
+    return {"voices": voices}
+
 
 @router.get("/voices/{voice_id}")
 async def voice_details(voice_id: str):
-    return await proxy_request("GET", f"voices/{voice_id}")
+    """获取音色详情"""
+    voices = await list_voices()
+    voice = next((v for v in voices if v["voice_id"] == voice_id), None)
+    if not voice:
+        raise HTTPException(status_code=404, detail="Voice not found")
+    return voice
 
-@router.get("/user/subscription")
-async def subscription():
-    return await proxy_request("GET", "user/subscription")
 
-# 透传所有其他请求
+@router.get("/health")
+async def fish_speech_health():
+    """检查 Fish Speech 服务健康状态"""
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            resp = await client.get(f"{FISH_SPEECH_URL}/")
+            return {"status": "ok" if resp.status_code == 200 else "error", "code": resp.status_code}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+
+# 透传所有其他请求到 Fish Speech
 @router.api_route("/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
 async def catch_all(request: Request, path: str):
     body = await request.json() if request.method in ["POST", "PUT", "PATCH"] else None
-    return await proxy_request(request.method, path, body)
+    return await proxy_fish_request(request.method, path, body)

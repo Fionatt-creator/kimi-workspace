@@ -3,9 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from routers import tts, asr, proxy, project, audio
 
 app = FastAPI(
-    title="VoiceCraft Pro API",
-    description="Backend API for VoiceCraft Pro - Visual dubbing workstation",
-    version="1.0.0",
+    title="VoiceCraft Pro API (开源版)",
+    description="Backend API for VoiceCraft Pro - 基于 Fish Speech + FunASR 的开源配音工作站",
+    version="2.0.0",
 )
 
 # CORS - 允许前端访问
@@ -20,17 +20,17 @@ app.add_middleware(
 # 注册路由
 app.include_router(tts.router, prefix="/api/v1/tts", tags=["TTS"])
 app.include_router(asr.router, prefix="/api/v1/asr", tags=["ASR"])
-app.include_router(proxy.router, prefix="/api/v1/proxy/elevenlabs", tags=["Proxy"])
+app.include_router(proxy.router, prefix="/api/v1/proxy/fishspeech", tags=["Proxy"])
 app.include_router(project.router, prefix="/api/v1/project", tags=["Project"])
 app.include_router(audio.router, prefix="/api/v1/audio", tags=["Audio"])
 
 @app.get("/api/v1/health")
 def health_check():
-    return {"status": "ok", "service": "voicecraft-pro"}
+    return {"status": "ok", "service": "voicecraft-pro", "version": "2.0.0", "features": ["fish-speech", "funasr"]}
 
 @app.get("/")
 def root():
-    return {"message": "VoiceCraft Pro API", "docs": "/docs"}
+    return {"message": "VoiceCraft Pro API (开源版)", "docs": "/docs"}
 
 if __name__ == "__main__":
     import uvicorn

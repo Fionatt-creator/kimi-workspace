@@ -99,8 +99,8 @@ export const useStore = create<AppState>()(
         },
         globalSettings: {
           defaultPause: 300,
-          ttsProvider: 'elevenlabs',
-          elevenlabsModel: 'eleven_multilingual_v2',
+          ttsProvider: 'fishspeech',
+          ttsModel: 'fish-speech-1.5',
         },
       };
       set((state) => {
@@ -134,7 +134,7 @@ export const useStore = create<AppState>()(
         name,
         color: generateCharacterColor(i),
         voiceId: '',
-        voiceProvider: 'elevenlabs',
+        voiceProvider: 'fishspeech',
         voiceSettings: { stability: 0.5, similarityBoost: 0.75, style: 0 },
         isNarrator: i === 0 && name.includes('旁白'),
         pauseAfterSentence: 300,
@@ -148,7 +148,7 @@ export const useStore = create<AppState>()(
           name: '旁白',
           color: generateCharacterColor(0),
           voiceId: '',
-          voiceProvider: 'elevenlabs',
+          voiceProvider: 'fishspeech',
           voiceSettings: { stability: 0.5, similarityBoost: 0.75, style: 0 },
           isNarrator: true,
           pauseAfterSentence: 300,
@@ -190,7 +190,7 @@ export const useStore = create<AppState>()(
         name,
         color: generateCharacterColor(project.characters.length),
         voiceId: '',
-        voiceProvider: 'elevenlabs',
+        voiceProvider: 'fishspeech',
         voiceSettings: { stability: 0.5, similarityBoost: 0.75, style: 0 },
         isNarrator: false,
         pauseAfterSentence: 300,
@@ -361,9 +361,9 @@ export const useStore = create<AppState>()(
         const res = await generateTTS({
           text: sentence.text,
           voice_id: character.voiceId,
-          model_id: project.globalSettings.elevenlabsModel,
+          model_id: project.globalSettings.ttsModel,
           voice_settings: character.voiceSettings,
-          provider: 'elevenlabs',
+          provider: 'fishspeech',
         });
 
         if (!res.success || !res.audio_url) {

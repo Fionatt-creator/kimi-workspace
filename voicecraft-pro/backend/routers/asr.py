@@ -1,6 +1,5 @@
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse
-from config import WHISPER_API_KEY
 from services.asr_service import transcribe_audio
 from models.schemas import ASRTranscribeRequest, ASRTranscribeResponse, ASRSegment, ASRWord
 from config import AUDIO_DIR
@@ -9,8 +8,6 @@ router = APIRouter()
 
 @router.post("/transcribe", response_model=ASRTranscribeResponse)
 async def transcribe(request: ASRTranscribeRequest):
-    if not WHISPER_API_KEY:
-        return ASRTranscribeResponse(success=False, error="WHISPER_NOT_CONFIGURED", message="Whisper API Key 未配置")
 
     try:
         # audio_url 格式: /api/v1/audio/download/{blob_id}

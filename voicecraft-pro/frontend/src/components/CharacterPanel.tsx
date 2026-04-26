@@ -39,7 +39,7 @@ function CharacterCard({ character }: { character: Character }) {
                 type="text"
                 value={character.voiceId}
                 onChange={(e) => updateCharacter(character.id, { voiceId: e.target.value })}
-                placeholder="粘贴 ElevenLabs Voice ID"
+                placeholder="粘贴 Fish Speech Voice ID 或上传参考音频"
                 className="flex-1 bg-gray-900 border border-gray-600 rounded px-2 py-1 text-xs focus:outline-none focus:border-blue-500"
               />
               <button

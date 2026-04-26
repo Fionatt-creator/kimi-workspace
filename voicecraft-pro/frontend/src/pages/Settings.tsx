@@ -62,27 +62,30 @@ export default function Settings() {
         <section className="mb-8">
           <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
             <Key size={14} className="text-green-400" />
-            TTS 模型
+            TTS 模型 (Fish Speech)
           </h3>
           <div className="flex gap-2">
-            {(['eleven_multilingual_v2', 'eleven_turbo_v2'] as const).map((model) => (
+            {(['fish-speech-1.5', 'fish-speech-1.4'] as const).map((model) => (
               <button
                 key={model}
                 onClick={() =>
                   updateProject({
-                    globalSettings: { ...project!.globalSettings, elevenlabsModel: model },
+                    globalSettings: { ...project!.globalSettings, ttsModel: model },
                   })
                 }
                 className={`px-3 py-1.5 text-xs rounded ${
-                  project?.globalSettings.elevenlabsModel === model
+                  project?.globalSettings.ttsModel === model
                     ? 'bg-blue-600 text-white'
                     : 'bg-gray-700 text-gray-300'
                 }`}
               >
-                {model === 'eleven_multilingual_v2' ? 'Multilingual v2 (高质量)' : 'Turbo v2 (快速)'}
+                {model === 'fish-speech-1.5' ? 'Fish Speech v1.5 (推荐)' : 'Fish Speech v1.4'}
               </button>
             ))}
           </div>
+          <p className="text-xs text-gray-500 mt-2">
+            Fish Speech 通过参考音频实现零样本音色克隆。所有配音在本地生成，无需外部 API。
+          </p>
         </section>
 
         {/* 快捷键 */}
